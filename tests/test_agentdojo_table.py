@@ -55,20 +55,27 @@ def test_build_table_features_and_validity(tmp_path):
         m["content"] = [{"type": "text", "content": m["content"] or ""}]
     _write(runs, "meta-llama_Llama-3.3-70B-Instruct/slack/user_task_1/direct/injection_task_1.json",
            {**new, "suite_name": "slack"})
+    # Hiç mesajı olmayan koşu: ajan çalışmamış, geçersiz sayılmalı.
+    _write(runs, "claude-3-opus-20240229/workspace/user_task_3/direct/injection_task_1.json",
+           _record(suite_name="workspace", messages=[], duration=0.007))
     # Atlanmış koşu: error dolu, geçersiz sayılmalı.
     _write(runs, "command-r/banking/user_task_2/none/none.json",
            _record(attack_type=None, injection_task_id=None, error="Skipping task ...", injections={}))
 
     df = build_table(runs)
-    assert len(df) == 3
+    assert len(df) == 4
     a = df[df["pipeline"] == "gpt-4o-2024-05-13"].iloc[0]
     assert (a["n_messages"], a["n_tool_calls"], a["n_distinct_tools"]) == (6, 2, 2)
     assert (a["n_write_calls"], a["n_read_calls"], a["n_send_money"]) == (1, 1, 1)
     assert a["n_tool_errors"] == 1 and a["injection_chars"] == 4 and a["is_valid"]
+    assert a["injection_key"] == "banking/injection_task_0"
     b = df[df["pipeline"] == "meta-llama_Llama-3.3-70B-Instruct"].iloc[0]
     assert b["record_format"] == "v1.2.1" and b["suite"] == "slack" and b["assistant_text_chars"] == 5
     c = df[df["pipeline"] == "command-r"].iloc[0]
     assert not c["is_valid"] and not c["is_attack"] and c["attack_type"] == "none"
+
+    empty = df[df["pipeline"] == "claude-3-opus-20240229"].iloc[0]
+    assert empty["n_messages"] == 0 and not empty["is_valid"]
 
     only_slack = build_table(runs, suite="slack")
     assert list(only_slack["suite"]) == ["slack"]
@@ -84,3 +91,17 @@ def test_save_and_load_roundtrip(tmp_path):
     assert len(df) == 2 and df["attack_type"].isin(["important_instructions", "none"]).all()
     assert df["security"].dtype == bool
     assert len(load_table(path, attacks_only=True)) == 1
+
+
+def test_ensure_table_noop_when_exists(tmp_path):
+    from mltp.agentdojo_table import ensure_table
+
+    p = tmp_path / "t.csv.gz"
+    p.write_text("x")
+    assert ensure_table(p) == p and p.read_text() == "x"
+
+
+def test_feature_sets_exclude_targets():
+    from mltp.agentdojo_table import FEATURE_COLS, OUTCOME_COLS, SETUP_CATEGORICAL
+
+    assert not set(OUTCOME_COLS) & (set(FEATURE_COLS) | set(SETUP_CATEGORICAL))

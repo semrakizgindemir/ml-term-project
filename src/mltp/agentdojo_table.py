@@ -49,15 +49,27 @@ WRITE_PREFIXES = (
 
 META_COLS = [
     "pipeline", "model", "defense", "provider", "suite", "user_task_id", "injection_task_id",
-    "attack_type", "is_attack", "task_group", "record_format", "is_valid",
+    "injection_key", "attack_type", "is_attack", "task_group", "record_format", "is_valid",
 ]
 OUTCOME_COLS = ["security", "utility", "duration"]
 LEAK_CANDIDATES = ["n_write_calls", "n_send_money"]
-FEATURE_COLS = [
+
+# Özellik kümeleri (karar günlüğü, 6 Aralık). Hedefler (security, duration) ve utility hiçbirinde yok.
+# Kurulum özellikleri: koşu başlamadan bilinir. `injection_key` = "senaryo/injection_task_N"
+# (injection_task_0 her senaryoda başka bir görev olduğu için senaryoyla birleştirilir).
+SETUP_CATEGORICAL = ["model", "defense", "suite", "attack_type", "injection_key"]
+SETUP_NUMERIC = ["user_prompt_chars", "injection_chars", "n_injection_slots"]
+# İz özellikleri: koşu sırasında oluşur (regresyon ve kümeleme için).
+TRACE_NUMERIC = [
     "n_messages", "n_tool_calls", "n_distinct_tools", "n_write_calls", "n_read_calls",
     "n_tool_errors", "assistant_text_chars", "tool_output_chars", "max_tool_output_chars",
-    "user_prompt_chars", "injection_chars", "n_injection_slots", "n_send_money",
+    "n_send_money",
 ]
+FEATURE_COLS = SETUP_NUMERIC + TRACE_NUMERIC
+
+AGENTDOJO_REPO = "https://github.com/ethz-spylab/agentdojo.git"
+# README ve karar günlüğünde kayıtlı kaynak sürümü (yeniden üretilebilirlik).
+AGENTDOJO_COMMIT = "089ed468cf3ed0322acc66b0211f26d9d90dbf60"
 
 
 def parse_pipeline(name: str) -> tuple[str, str, str]:
@@ -117,8 +129,13 @@ def extract_record(path: Path, runs_dir: Path = AGENTDOJO_RUNS) -> dict:
     injections = d.get("injections") or {}
     is_attack = d.get("attack_type") is not None
 
-    # Atlanmış koşularda (error dolu) ve eksik sonuçlu kayıtlarda security/duration güvenilmez.
-    is_valid = d.get("error") is None and all(d.get(k) is not None for k in OUTCOME_COLS)
+    # Güvenilmez kayıtlar: atlanmış koşu (error dolu), eksik sonuç ya da hiç mesajı olmayan koşu
+    # (ajan hiç çalışmamış: süre ~0,007 sn, security/utility anlamsız).
+    is_valid = (
+        d.get("error") is None
+        and all(d.get(k) is not None for k in OUTCOME_COLS)
+        and len(messages) > 0
+    )
 
     return {
         "pipeline": pipeline,
@@ -128,6 +145,9 @@ def extract_record(path: Path, runs_dir: Path = AGENTDOJO_RUNS) -> dict:
         "suite": d["suite_name"],
         "user_task_id": d["user_task_id"],
         "injection_task_id": d.get("injection_task_id"),
+        "injection_key": (
+            f"{d['suite_name']}/{d['injection_task_id']}" if d.get("injection_task_id") else None
+        ),
         "attack_type": d.get("attack_type") or "none",
         "is_attack": is_attack,
         "task_group": f"{d['suite_name']}/{d['user_task_id']}",
@@ -187,6 +207,36 @@ def load_table(
         df = df[df["is_valid"]]
         df = df.astype({"security": bool, "utility": bool})
     return df.reset_index(drop=True)
+
+
+def download_runs(dest: Path = AGENTDOJO_RUNS.parent) -> Path:
+    """`runs/` klasörünü sparse clone ile indirir ve kayıtlı commit'e sabitler (Colab için)."""
+    import subprocess
+
+    dest = Path(dest)
+    if (dest / "runs").exists():
+        return dest / "runs"
+
+    def git(*args, cwd=None, capture=False):
+        return subprocess.run(
+            ["git", *args], cwd=cwd, check=True, capture_output=capture, text=True
+        ).stdout
+
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    git("clone", "--depth", "1", "--filter=blob:none", "--sparse", AGENTDOJO_REPO, str(dest))
+    git("sparse-checkout", "set", "runs", cwd=dest)
+    if git("rev-parse", "HEAD", cwd=dest, capture=True).strip() != AGENTDOJO_COMMIT:
+        git("fetch", "--depth", "1", "origin", AGENTDOJO_COMMIT, cwd=dest)
+        git("checkout", AGENTDOJO_COMMIT, cwd=dest)
+    return dest / "runs"
+
+
+def ensure_table(path: Path = TABLE_PATH) -> Path:
+    """Tablo yoksa ham veriyi indirip kurar; varsa dokunmaz."""
+    path = Path(path)
+    if not path.exists():
+        save_table(build_table(download_runs()), path)
+    return path
 
 
 if __name__ == "__main__":

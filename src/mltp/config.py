@@ -15,6 +15,8 @@ RESULTS = ROOT / "results"
 # AgentDojo ham kayıtları (README'deki sparse clone adımıyla gelir) ve türetilmiş tablo.
 AGENTDOJO_RUNS = DATA_RAW / "agentdojo" / "runs"
 TABLE_PATH = DATA_PROCESSED / "table.csv.gz"
+# Üç görevin ortak okuduğu tek eğitim/test bölmesi (indeksler).
+SPLIT_PATH = DATA_PROCESSED / "split.json"
 
 # Yeniden üretilebilirlik: her rastgele işlem bu seed'i kullanır.
 SEED = 42

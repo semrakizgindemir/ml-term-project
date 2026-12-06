@@ -12,11 +12,12 @@ BMM4111 Makine Öğrenmesi dönem ödevi: tek veri kümesi üzerinde sınıfland
    `mltp.preprocessing.make_pipeline` ile modelle aynı `Pipeline` içinde. Pipeline dışında
    `fit_transform` yazma; test verisine `fit` asla çağrılmaz.
 2. **Tek bölme.** Eğitim/test bölmesi bir kez yapılır, indeksler `data/processed/split.json`
-   dosyasına yazılır; üç görev de bu dosyayı okur. Stratify sınıflandırma hedefine göre.
+   dosyasına yazılır; üç görev de bu dosyayı okur. Stratify sınıflandırma hedefine göre **ve grup = `task_group`** (`suite/user_task_id`): aynı görev
+   eğitim ve testte birlikte bulunmaz (karar günlüğü, 6 Aralık).
 3. **Hedefler X'te yok.** Sınıflandırma hedefi, regresyon hedefi ve onlardan türeyen her sütun
    üç görevin hiçbirinin X'inde bulunmaz. Kümelemede ikisi de çıkarılır.
 4. **Test kümesi son ana kadar kapalı.** Model ve hiperparametre seçimi yalnız eğitim kümesinde
-   çapraz doğrulama ile (`StratifiedKFold` / `KFold`, `CV_FOLDS`). Test yalnız seçilen modelin
+   çapraz doğrulama ile (`StratifiedGroupKFold` / `GroupKFold`, grup = `task_group`, `CV_FOLDS`). Test yalnız seçilen modelin
    son değerlendirmesinde bir kez kullanılır.
 5. **Seed.** Tüm rastgelelik `mltp.config.SEED`; her notebook başta `set_seed()` çağırır,
    her modele `random_state=SEED` verilir.

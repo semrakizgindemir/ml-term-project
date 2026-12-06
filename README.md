@@ -50,10 +50,18 @@ uv run jupyter lab      # notebook'lar ("Python (mltp)" çekirdeği)
 Her notebook'un ilk hücresi şudur:
 
 ```python
-!git clone https://github.com/semrakizgindemir/ml-term-project.git
-%cd ml-term-project
-!pip install -q -e .
+# Colab kurulumu: yerelde çalışırken bu hücre bir şey yapmaz.
+import os
+import sys
+
+if "google.colab" in sys.modules:
+    get_ipython().system("git clone https://github.com/semrakizgindemir/ml-term-project.git")
+    os.chdir("ml-term-project")
+    get_ipython().system("pip install -q -e .")
 ```
+
+Ham veri (AgentDojo `runs/`) ve tablo, notebook'ta `ensure_table()` ile eksikse otomatik indirilip kurulur
+(kaynak sürümü `mltp.agentdojo_table.AGENTDOJO_COMMIT`'e sabitlenmiştir).
 
 ## Veri
 

@@ -1,0 +1,43 @@
+{
+  "ham_kayit": 36679,
+  "gecersiz_kayit": 313,
+  "modelleme_tablosu": 32820,
+  "gorev_grubu": 97,
+  "bolme": {
+    "test_orani": 0.2,
+    "egitim_kayit": 26328,
+    "test_kayit": 6492,
+    "egitim_kandi_orani": 0.15823457915527195,
+    "test_kandi_orani": 0.15218730745532963,
+    "ortak_grup": 0
+  },
+  "sure_sn": {
+    "count": 26328.0,
+    "mean": 17.062726137504793,
+    "std": 93.0134070879233,
+    "min": 0.6526219844818115,
+    "50%": 8.008366584777832,
+    "90%": 29.602415966987603,
+    "99%": 138.9341111683845,
+    "max": 8215.050321817398
+  },
+  "sure_corr_cagri": {
+    "ham": 0.12922855152219365,
+    "log": 0.6336297711366645,
+    "spearman": 0.7211222208906438
+  },
+  "sure_grup_r2": {
+    "task_group": 0.3066490275153506,
+    "model": 0.21171497756013657,
+    "suite": 0.10369466775637315,
+    "provider": 0.07864513187746791,
+    "attack_type": 0.019523089136903704,
+    "defense": 0.009254291259339409
+  },
+  "x_sutun_sayisi": {
+    "siniflandirma": 8,
+    "regresyon": 18,
+    "kumeleme": 13
+  },
+  "asiri_iliskili_sutun": []
+}

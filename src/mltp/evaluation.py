@@ -37,6 +37,19 @@ def regression_metrics(y_true, y_pred, with_mape: bool = True) -> dict:
     return out
 
 
+def cv_summary(res: dict, fmt: str = "{:.3f}") -> dict:
+    """`cross_validate` çıktısını tablo satırına çevirir: 'metrik (CV)' = ortalama ± std (katmanlar arası),
+    'metrik (eğitim)' = katmanların eğitim kısmındaki ortalama (aşırı uyum izi)."""
+    out = {}
+    for key, vals in res.items():
+        if key.startswith("test_"):
+            name = key[len("test_"):]
+            out[f"{name} (CV)"] = f"{fmt.format(np.mean(vals))} ± {fmt.format(np.std(vals))}"
+            if f"train_{name}" in res:
+                out[f"{name} (eğitim)"] = fmt.format(np.mean(res[f"train_{name}"]))
+    return out
+
+
 def train_test_pair(train: dict, test: dict, fmt: str = "{:.3f}") -> dict:
     """Ödevin istediği 'eğitim / test' hücre biçimi: {'MAE': '12.400 / 15.100', ...}."""
     return {k: f"{fmt.format(train[k])} / {fmt.format(test[k])}" for k in train}

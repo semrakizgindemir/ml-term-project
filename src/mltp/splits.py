@@ -68,6 +68,21 @@ def load_split(df: pd.DataFrame, path: Path = SPLIT_PATH) -> tuple[np.ndarray, n
     return np.array(payload["train_idx"]), np.array(payload["test_idx"])
 
 
+def load_or_make_split(
+    df: pd.DataFrame, path: Path = SPLIT_PATH
+) -> tuple[np.ndarray, np.ndarray]:
+    """split.json varsa okur (tabloyla uyuşmazsa hata verir), yoksa aynı seed'le üretip yazar.
+
+    `split.json` repoya girmez (data/processed ignore'da); Colab'da ilk çalıştırmada aynı kodla
+    yeniden üretilir, seed ve kütüphane sürümü aynıysa bölme birebir aynıdır.
+    """
+    if Path(path).exists():
+        return load_split(df, path)
+    train_idx, test_idx = make_split(df)
+    save_split(df, train_idx, test_idx, path)
+    return train_idx, test_idx
+
+
 def cv_splitter() -> StratifiedGroupKFold:
     """Eğitim kümesi içinde çapraz doğrulama: aynı gruplar, aynı stratify (`groups=` verilir)."""
     return StratifiedGroupKFold(n_splits=CV_FOLDS, shuffle=True, random_state=SEED)

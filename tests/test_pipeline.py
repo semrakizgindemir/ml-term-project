@@ -47,3 +47,11 @@ def test_unseen_category_does_not_crash():
 def test_metric_keys():
     assert set(classification_metrics([0, 1], [0, 1])) == {"accuracy", "precision", "recall", "f1"}
     assert set(regression_metrics([1.0, 2.0], [1.1, 1.9])) == {"MAE", "MSE", "RMSE", "R2", "MAPE"}
+
+
+def test_cv_summary_format():
+    from mltp.evaluation import cv_summary
+
+    res = {"test_f1": [0.5, 0.7], "train_f1": [0.9, 0.9], "fit_time": [1.0, 1.0]}
+    out = cv_summary(res)
+    assert out == {"f1 (CV)": "0.600 ± 0.100", "f1 (eğitim)": "0.900"}

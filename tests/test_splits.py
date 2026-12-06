@@ -56,3 +56,14 @@ def test_cv_splitter_keeps_groups_apart():
     df = _toy()
     for tr, va in cv_splitter().split(df, df.security.astype(int), groups=df.task_group):
         assert set(df.task_group.iloc[tr]).isdisjoint(set(df.task_group.iloc[va]))
+
+
+def test_load_or_make_split_creates_then_reuses(tmp_path):
+    from mltp.splits import load_or_make_split
+
+    df = _toy()
+    p = tmp_path / "split.json"
+    tr1, te1 = load_or_make_split(df, p)
+    assert p.exists()
+    tr2, te2 = load_or_make_split(df, p)
+    assert (tr1 == tr2).all() and (te1 == te2).all()

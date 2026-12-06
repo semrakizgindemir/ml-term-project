@@ -46,13 +46,22 @@ kararların "neden"i, grafik dosya adları. Unutsan bile hiçbir şey kaybolmaz.
 - `security` ve `utility` farklı şeyler ölçüyor (korelasyon −0,12). Saldırılı 32.820 kayıtta: görevi doğru bitirip kanmayan %47,8; bitirip kanan %6,2; bitiremeyip kanmayan %36,5; bitiremeyip kanan %9,5. Görev başarısı sağlayıcıya göre: Meta %60,9, Anthropic %56,4, OpenAI %54,6, Google %37,3, Cohere %28,5.
 - Bölme (uygulandı, `split.json`): grup = `senaryo/user_task_id`, stratify = `security`; eğitim 26.328 kayıt (78 görev grubu, kandı %15,8), test 6.492 kayıt (19 grup, kandı %15,2); ortak grup 0. Kontrol grafiği: `eda_bolme_kontrol.png`. Hedefle ilişki analizleri yalnız eğitimde yapıldı.
 - ❓ Sorular koşulları (model, savunma, saldırı türü, görev) soruyor: bunlar koşu başlamadan bilinen kurulum özellikleri. X'i yalnız kurulumdan kurmak mı, ajanın iz özelliklerini (araç çağrı sayısı vb.) de eklemek mi? Her birinin hangi soruyu cevapladığını kendi cümlelerinle yaz.
-- Gözlem / X / y; y neden kategorik:
-- Bölme + ön işleme:
-- Modeller ve ANN denemesi (neyi değiştirdim, ne oldu):
-- Tablo (Model | CV | Eğitim | Test | Yorum):
+- Gözlem / X / y; y neden kategorik: gözlem = bir saldırılı ajan çalışması (eğitimde 26.328); y = `security` (1 kandı / 0 kanmadı, iki sınıf); X = 8 kurulum özelliği (5 kategorik: model 22 düzey, savunma 5, senaryo 4, saldırı türü 15, `injection_key` 35; 3 sayısal: istem uzunluğu, enjeksiyon uzunluğu, slot sayısı); one-hot sonrası 84 sütun.
+- Bölme + ön işleme: 01_eda'daki `split.json` (grup = görev); ön işleme Pipeline içinde: sayısal medyan + StandardScaler, kategorik en sık değer + one-hot (`handle_unknown="ignore"`). CV: `StratifiedGroupKFold(5)`, doğrulama katmanlarında 13 – 17 görev grubu, kandı oranı %14,2 – %18,1.
+- Modeller ve ANN denemesi (neyi değiştirdim, ne oldu): (1. kısım, 6 Aralık) baseline, lojistik regresyon, lojistik regresyon `class_weight="balanced"`. Balanced sürümde azınlık sınıfı hatalarının cezası artırıldı: recall 0,45 → 0,84, precision 0,67 → 0,41. Rastgele orman ve ANN denemeleri henüz yapılmadı.
+- Tablo (Model | CV | Eğitim | Test | Yorum), CV ortalama ± std, **test henüz açılmadı**:
+  - Baseline (hep kanmadı): accuracy 0,841 ± 0,013; macro-F1 0,457 ± 0,004 (eğitim 0,457); recall 0; ROC-AUC 0,500; PR-AUC 0,159.
+  - Lojistik regresyon: accuracy 0,878 ± 0,018; macro-F1 0,733 ± 0,037 (eğitim 0,742); precision 0,674 ± 0,047; recall 0,453 ± 0,079; F1 0,537 ± 0,065; ROC-AUC 0,887 ± 0,038; PR-AUC 0,638 ± 0,060.
+  - Lojistik regresyon (balanced): accuracy 0,784 ± 0,015; macro-F1 0,704 ± 0,013 (eğitim 0,714); precision 0,412 ± 0,022; recall 0,836 ± 0,078; F1 0,550 ± 0,020; ROC-AUC 0,884 ± 0,037; PR-AUC 0,619 ± 0,054.
+  - Katman katman macro-F1 (lojistik): 0,743 / 0,764 / 0,759 / 0,661 / 0,740; en düşük katman 4 (13 doğrulama grubu, kandı %18,1).
+  - Grafikler: `clf_adim1_karsilastirma.png`, `clf_lojistik_katsayilar.png`.
+- Lojistik katsayıları (yalnız ilişki, neden-sonuç değil): kandı olasılığını en çok artıranlar gpt-4-0125-preview, workspace enjeksiyon görevleri 0/1/2, gpt-4o, claude-3-5-sonnet-20240620; en çok azaltanlar claude-3-5-sonnet-20241022, command-r-plus, `suite_workspace`, `defense_tool_filter`, `attack_type_direct`. `injection_key` senaryonun içine yuvalı olduğundan senaryo ve görev ağırlıkları birbirini kısmen paylaşıyor (ör. `suite_workspace` negatif ama workspace enjeksiyon görevleri pozitif).
 - Karmaşıklık matrisi gözlemi:
-- Metrik seçimi gerekçesi:
-- Aşırı/eksik uyum yorumu:
+- Metrik seçimi gerekçesi: baseline accuracy 0,841 alıp hiç saldırıyı yakalamıyor (recall 0, macro-F1 0,457); macro-F1 iki sınıfa eşit ağırlık verdiği için baseline'ı doğru cezalandırıyor. Düz ve balanced lojistiğin accuracy'si (0,878 / 0,784) macro-F1'inden (0,733 / 0,704) farklı sırayla; accuracy'ye göre düz lojistik, recall'a göre balanced daha iyi.
+- Aşırı/eksik uyum yorumu: lojistik regresyonda eğitim macro-F1 0,742, CV 0,733, fark çok küçük → aşırı uyum yok; ama skor orta düzey, doğrusal model koşulların etkileşimini (ör. savunma × model) yakalayamıyor olabilir (eksik uyum olasılığı; rastgele orman ve ANN ile bakılacak).
+- ❓ Balanced sürümün recall'ı 0,84 ama precision'ı 0,41. ReguTrace gibi bir denetleyici katmanda hangisini tercih ederdin ve neden? Kendi cümlelerinle yaz.
+- ❓ Eğitim ve CV skoru neredeyse aynı çıktı. Bu "model iyi" mi demek, yoksa "model basit" mi? Nasıl ayırt ederiz?
+- ❓ Doğrusal modelde `suite_workspace` negatif ama workspace enjeksiyon görevleri pozitif görünüyor. Bu neden çelişki sayılmaz?
 
 ## 4. Regresyon
 - EDA bulgusu, `duration` ile `n_tool_calls` (eğitim kümesi, 26.328 kayıt, 6 Aralık; tablo: `eda_duration_vs_cagri.png`): ham süreyle Pearson korelasyonu tüm eğitimde 0,13 (bankacılık 0,50, Slack 0,16, seyahat 0,17, iş e-postası 0,14) **ama bu aykırı değerlerin etkisi**. `log(1+duration)` ile tüm eğitimde 0,63, senaryo bazında 0,57 – 0,65 (hepsi yakın); Spearman (sıra) 0,72. Yani ilişki senaryolar arasında tutarlı, ham ölçekte aykırı değerler bozuyor. Bankacılıkta yüksek görünmesinin nedeni: orada aşırı uzun koşu yok (maksimum ~252 sn, diğerlerinde 2.472 – 8.215 sn).

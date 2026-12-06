@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Veri: ham veri repoya girmez, README'deki indirme adımıyla gelir
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Model dosyaları
+*.joblib
+*.pkl
+
+# macOS / editör
+.DS_Store
+.vscode/
+.idea/

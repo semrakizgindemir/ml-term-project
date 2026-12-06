@@ -12,6 +12,10 @@ DATA_PROCESSED = ROOT / "data" / "processed"
 FIGURES = ROOT / "reports" / "figures"
 RESULTS = ROOT / "results"
 
+# AgentDojo ham kayıtları (README'deki sparse clone adımıyla gelir) ve türetilmiş tablo.
+AGENTDOJO_RUNS = DATA_RAW / "agentdojo" / "runs"
+TABLE_PATH = DATA_PROCESSED / "table.csv.gz"
+
 # Yeniden üretilebilirlik: her rastgele işlem bu seed'i kullanır.
 SEED = 42
 

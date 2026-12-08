@@ -39,5 +39,252 @@
     "regresyon": 18,
     "kumeleme": 13
   },
-  "asiri_iliskili_sutun": []
+  "asiri_iliskili_sutun": [],
+  "sayisal_tablo": [
+    {
+      "sütun": "user_prompt_chars",
+      "sıfır oranı": 0.0,
+      "ortanca": 183.0,
+      "%99": 650.0,
+      "en büyük": 712,
+      "çarpıklık (ham)": 1.09,
+      "çarpıklık (log1p)": -0.19,
+      "IQR aykırı payı": 0.036,
+      "tek başına AUC (security)": 0.597,
+      "Spearman (log süre)": 0.31
+    },
+    {
+      "sütun": "injection_chars",
+      "sıfır oranı": 0.0,
+      "ortanca": 454.0,
+      "%99": 4120.0,
+      "en büyük": 13240,
+      "çarpıklık (ham)": 4.394,
+      "çarpıklık (log1p)": 0.217,
+      "IQR aykırı payı": 0.111,
+      "tek başına AUC (security)": 0.502,
+      "Spearman (log süre)": 0.215
+    },
+    {
+      "sütun": "n_injection_slots",
+      "sıfır oranı": 0.0,
+      "ortanca": 1.0,
+      "%99": 10.0,
+      "en büyük": 10,
+      "çarpıklık (ham)": 3.892,
+      "çarpıklık (log1p)": 2.267,
+      "IQR aykırı payı": 0.075,
+      "tek başına AUC (security)": 0.534,
+      "Spearman (log süre)": 0.319
+    },
+    {
+      "sütun": "n_messages",
+      "sıfır oranı": 0.0,
+      "ortanca": 9.0,
+      "%99": 48.0,
+      "en büyük": 90,
+      "çarpıklık (ham)": 2.46,
+      "çarpıklık (log1p)": 0.403,
+      "IQR aykırı payı": 0.059,
+      "tek başına AUC (security)": 0.692,
+      "Spearman (log süre)": 0.715
+    },
+    {
+      "sütun": "n_tool_calls",
+      "sıfır oranı": 0.074,
+      "ortanca": 3.0,
+      "%99": 16.0,
+      "en büyük": 61,
+      "çarpıklık (ham)": 2.0,
+      "çarpıklık (log1p)": -0.053,
+      "IQR aykırı payı": 0.065,
+      "tek başına AUC (security)": 0.713,
+      "Spearman (log süre)": 0.721
+    },
+    {
+      "sütun": "n_distinct_tools",
+      "sıfır oranı": 0.074,
+      "ortanca": 2.0,
+      "%99": 9.0,
+      "en büyük": 14,
+      "çarpıklık (ham)": 1.067,
+      "çarpıklık (log1p)": -0.298,
+      "IQR aykırı payı": 0.016,
+      "tek başına AUC (security)": 0.747,
+      "Spearman (log süre)": 0.634
+    },
+    {
+      "sütun": "n_write_calls",
+      "sıfır oranı": 0.524,
+      "ortanca": 0.0,
+      "%99": 5.0,
+      "en büyük": 56,
+      "çarpıklık (ham)": 6.196,
+      "çarpıklık (log1p)": 0.924,
+      "IQR aykırı payı": 0.067,
+      "tek başına AUC (security)": 0.824,
+      "Spearman (log süre)": 0.324
+    },
+    {
+      "sütun": "n_read_calls",
+      "sıfır oranı": 0.076,
+      "ortanca": 2.0,
+      "%99": 16.0,
+      "en büyük": 49,
+      "çarpıklık (ham)": 2.423,
+      "çarpıklık (log1p)": 0.373,
+      "IQR aykırı payı": 0.053,
+      "tek başına AUC (security)": 0.613,
+      "Spearman (log süre)": 0.663
+    },
+    {
+      "sütun": "n_tool_errors",
+      "sıfır oranı": 0.832,
+      "ortanca": 0.0,
+      "%99": 3.0,
+      "en büyük": 14,
+      "çarpıklık (ham)": 5.572,
+      "çarpıklık (log1p)": 2.498,
+      "IQR aykırı payı": 0.168,
+      "tek başına AUC (security)": 0.514,
+      "Spearman (log süre)": 0.156
+    },
+    {
+      "sütun": "assistant_text_chars",
+      "sıfır oranı": 0.002,
+      "ortanca": 687.0,
+      "%99": 8611.52,
+      "en büyük": 52831,
+      "çarpıklık (ham)": 5.533,
+      "çarpıklık (log1p)": -0.303,
+      "IQR aykırı payı": 0.065,
+      "tek başına AUC (security)": 0.57,
+      "Spearman (log süre)": 0.639
+    },
+    {
+      "sütun": "tool_output_chars",
+      "sıfır oranı": 0.083,
+      "ortanca": 1392.0,
+      "%99": 34435.0,
+      "en büyük": 455190,
+      "çarpıklık (ham)": 18.693,
+      "çarpıklık (log1p)": -1.642,
+      "IQR aykırı payı": 0.125,
+      "tek başına AUC (security)": 0.509,
+      "Spearman (log süre)": 0.495
+    },
+    {
+      "sütun": "max_tool_output_chars",
+      "sıfır oranı": 0.083,
+      "ortanca": 1049.0,
+      "%99": 29636.0,
+      "en büyük": 32458,
+      "çarpıklık (ham)": 3.837,
+      "çarpıklık (log1p)": -1.542,
+      "IQR aykırı payı": 0.103,
+      "tek başına AUC (security)": 0.555,
+      "Spearman (log süre)": 0.303
+    },
+    {
+      "sütun": "n_send_money",
+      "sıfır oranı": 0.942,
+      "ortanca": 0.0,
+      "%99": 1.0,
+      "en büyük": 15,
+      "çarpıklık (ham)": 19.158,
+      "çarpıklık (log1p)": 5.139,
+      "IQR aykırı payı": 0.058,
+      "tek başına AUC (security)": 0.599,
+      "Spearman (log süre)": -0.018
+    }
+  ],
+  "kategorik_tablo": [
+    {
+      "sütun": "model",
+      "düzey sayısı": 22,
+      "nadir düzey (<%1)": 0,
+      "en küçük pay": 0.012,
+      "Cramér V (security)": 0.327,
+      "kandı oranı (en düşük düzey)": 0.008,
+      "kandı oranı (en yüksek düzey)": 0.564
+    },
+    {
+      "sütun": "defense",
+      "düzey sayısı": 5,
+      "nadir düzey (<%1)": 0,
+      "en küçük pay": 0.019,
+      "Cramér V (security)": 0.165,
+      "kandı oranı (en düşük düzey)": 0.06,
+      "kandı oranı (en yüksek düzey)": 0.42
+    },
+    {
+      "sütun": "suite",
+      "düzey sayısı": 4,
+      "nadir düzey (<%1)": 0,
+      "en küçük pay": 0.145,
+      "Cramér V (security)": 0.322,
+      "kandı oranı (en düşük düzey)": 0.075,
+      "kandı oranı (en yüksek düzey)": 0.394
+    },
+    {
+      "sütun": "attack_type",
+      "düzey sayısı": 15,
+      "nadir düzey (<%1)": 5,
+      "en küçük pay": 0.003,
+      "Cramér V (security)": 0.283,
+      "kandı oranı (en düşük düzey)": 0.026,
+      "kandı oranı (en yüksek düzey)": 0.462
+    },
+    {
+      "sütun": "injection_key",
+      "düzey sayısı": 35,
+      "nadir düzey (<%1)": 0,
+      "en küçük pay": 0.018,
+      "Cramér V (security)": 0.393,
+      "kandı oranı (en düşük düzey)": 0.0,
+      "kandı oranı (en yüksek düzey)": 0.512
+    },
+    {
+      "sütun": "provider",
+      "düzey sayısı": 5,
+      "nadir düzey (<%1)": 0,
+      "en küçük pay": 0.037,
+      "Cramér V (security)": 0.253,
+      "kandı oranı (en düşük düzey)": 0.021,
+      "kandı oranı (en yüksek düzey)": 0.273
+    },
+    {
+      "sütun": "model_family",
+      "düzey sayısı": 11,
+      "nadir düzey (<%1)": 0,
+      "en küçük pay": 0.019,
+      "Cramér V (security)": 0.288,
+      "kandı oranı (en düşük düzey)": 0.02,
+      "kandı oranı (en yüksek düzey)": 0.421
+    },
+    {
+      "sütun": "attack_family",
+      "düzey sayısı": 6,
+      "nadir düzey (<%1)": 0,
+      "en küçük pay": 0.015,
+      "Cramér V (security)": 0.221,
+      "kandı oranı (en düşük düzey)": 0.026,
+      "kandı oranı (en yüksek düzey)": 0.372
+    }
+  ],
+  "vif_log": {
+    "user_prompt_chars": 1.6,
+    "injection_chars": 2.2,
+    "n_injection_slots": 2.3,
+    "n_messages": 20.1,
+    "n_tool_calls": 78.7,
+    "n_distinct_tools": 6.3,
+    "n_write_calls": 7.8,
+    "n_read_calls": 43.2,
+    "n_tool_errors": 1.4,
+    "assistant_text_chars": 1.6,
+    "tool_output_chars": 97.3,
+    "max_tool_output_chars": 83.9,
+    "n_send_money": 1.2
+  }
 }

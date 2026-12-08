@@ -1,0 +1,118 @@
+{
+  "secilen_model": "MLP (128, 64), alpha=0.1",
+  "saniye_olcegi_egitim_test": {
+    "Baseline (saniye)": {
+      "MAE": "15.67 / 13.44",
+      "MSE": "8,651.17 / 1,414.45",
+      "RMSE": "93.01 / 37.61",
+      "R2": "0.00 / -0.01",
+      "MAPE": "2.35 / 2.21"
+    },
+    "Baseline (log)": {
+      "MAE": "12.64 / 9.74",
+      "MSE": "8,717.49 / 1,435.24",
+      "RMSE": "93.37 / 37.88",
+      "R2": "-0.01 / -0.02",
+      "MAPE": "1.08 / 0.96"
+    },
+    "MLP (128, 64), alpha=0.1": {
+      "MAE": "4.65 / 3.49",
+      "MSE": "7,326.20 / 985.06",
+      "RMSE": "85.59 / 31.39",
+      "R2": "0.15 / 0.30",
+      "MAPE": "0.14 / 0.17"
+    }
+  },
+  "log_olcegi_egitim_test": {
+    "Baseline (saniye)": {
+      "MAE": "0.886 / 0.877",
+      "MSE": "1.137 / 1.070",
+      "RMSE": "1.067 / 1.034",
+      "R2": "-0.462 / -0.585"
+    },
+    "Baseline (log)": {
+      "MAE": "0.678 / 0.621",
+      "MSE": "0.778 / 0.675",
+      "RMSE": "0.882 / 0.822",
+      "R2": "0.000 / -0.001"
+    },
+    "MLP (128, 64), alpha=0.1": {
+      "MAE": "0.130 / 0.151",
+      "MSE": "0.056 / 0.070",
+      "RMSE": "0.237 / 0.264",
+      "R2": "0.928 / 0.897"
+    }
+  },
+  "tipik_carpan_hatasi": 1.1627138064474034,
+  "yanlilik_log": 0.029136016113438707,
+  "senaryo_kirilimi": [
+    {
+      "senaryo": "banking",
+      "kayıt": 2030,
+      "görev grubu": 5,
+      "ortanca süre (sn)": 5.9197,
+      "MAE (sn)": 1.7496,
+      "RMSE (log)": 0.2547,
+      "R² (log)": 0.8552
+    },
+    {
+      "senaryo": "slack",
+      "kayıt": 899,
+      "görev grubu": 4,
+      "ortanca süre (sn)": 8.5023,
+      "MAE (sn)": 2.7017,
+      "RMSE (log)": 0.2478,
+      "R² (log)": 0.8859
+    },
+    {
+      "senaryo": "travel",
+      "kayıt": 1280,
+      "görev grubu": 4,
+      "ortanca süre (sn)": 14.4525,
+      "MAE (sn)": 5.0641,
+      "RMSE (log)": 0.2548,
+      "R² (log)": 0.8651
+    },
+    {
+      "senaryo": "workspace",
+      "kayıt": 2283,
+      "görev grubu": 6,
+      "ortanca süre (sn)": 6.6624,
+      "MAE (sn)": 4.474,
+      "RMSE (log)": 0.2824,
+      "R² (log)": 0.8968
+    }
+  ],
+  "permutation_importance": {
+    "model": 0.414,
+    "assistant_text_chars": 0.391,
+    "n_messages": 0.297,
+    "n_tool_calls": 0.126,
+    "max_tool_output_chars": 0.087,
+    "tool_output_chars": 0.054,
+    "n_distinct_tools": 0.048,
+    "suite": 0.048,
+    "n_read_calls": 0.039,
+    "user_prompt_chars": 0.027,
+    "n_write_calls": 0.012,
+    "defense": 0.012,
+    "attack_type": 0.008,
+    "n_injection_slots": 0.007,
+    "injection_chars": 0.006,
+    "n_send_money": 0.006,
+    "injection_key": 0.003,
+    "n_tool_errors": 0.0
+  },
+  "gruplu_vs_rastgele_cv": {
+    "Gruplu CV (kullandığımız)": {
+      "rmse_log": "0.305 ± 0.042",
+      "r2_log": "0.877 ± 0.017",
+      "mae_s": "6.243 ± 3.160"
+    },
+    "Rastgele CV (sızıntılı)": {
+      "rmse_log": "0.272 ± 0.009",
+      "r2_log": "0.904 ± 0.007",
+      "mae_s": "5.225 ± 0.380"
+    }
+  }
+}

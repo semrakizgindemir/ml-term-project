@@ -1,0 +1,507 @@
+{
+  "siniflandirma": {
+    "tablo": [
+      {
+        "model": "Lojistik regresyon",
+        "aday": "v1",
+        "f1_macro (CV ort.)": 0.7331,
+        "std": 0.0374,
+        "iyileşme (eşleşmiş ort.)": 0.0,
+        "iyi katman": "0/5",
+        "kabul": "(v1)",
+        "pr_auc (CV ort.)": 0.6376,
+        "recall (CV ort.)": 0.4525,
+        "precision (CV ort.)": 0.6736
+      },
+      {
+        "model": "Lojistik regresyon",
+        "aday": "P1 log",
+        "f1_macro (CV ort.)": 0.7307,
+        "std": 0.0388,
+        "iyileşme (eşleşmiş ort.)": -0.0024,
+        "iyi katman": "1/5",
+        "kabul": "✗",
+        "pr_auc (CV ort.)": 0.6334,
+        "recall (CV ort.)": 0.4535,
+        "precision (CV ort.)": 0.6624
+      },
+      {
+        "model": "Lojistik regresyon",
+        "aday": "P2 nadir",
+        "f1_macro (CV ort.)": 0.7336,
+        "std": 0.0364,
+        "iyileşme (eşleşmiş ort.)": 0.0005,
+        "iyi katman": "3/5",
+        "kabul": "✗",
+        "pr_auc (CV ort.)": 0.6376,
+        "recall (CV ort.)": 0.4527,
+        "precision (CV ort.)": 0.6757
+      },
+      {
+        "model": "Lojistik regresyon",
+        "aday": "F1 gruplar",
+        "f1_macro (CV ort.)": 0.7344,
+        "std": 0.0379,
+        "iyileşme (eşleşmiş ort.)": 0.0014,
+        "iyi katman": "5/5",
+        "kabul": "✓",
+        "pr_auc (CV ort.)": 0.6377,
+        "recall (CV ort.)": 0.4561,
+        "precision (CV ort.)": 0.6733
+      },
+      {
+        "model": "Lojistik regresyon",
+        "aday": "F2 oranlar",
+        "f1_macro (CV ort.)": 0.734,
+        "std": 0.0368,
+        "iyileşme (eşleşmiş ort.)": 0.0009,
+        "iyi katman": "3/5",
+        "kabul": "✗",
+        "pr_auc (CV ort.)": 0.6414,
+        "recall (CV ort.)": 0.4524,
+        "precision (CV ort.)": 0.6779
+      },
+      {
+        "model": "Lojistik regresyon",
+        "aday": "hepsi",
+        "f1_macro (CV ort.)": 0.7356,
+        "std": 0.0365,
+        "iyileşme (eşleşmiş ort.)": 0.0025,
+        "iyi katman": "3/5",
+        "kabul": "✗",
+        "pr_auc (CV ort.)": 0.6405,
+        "recall (CV ort.)": 0.4596,
+        "precision (CV ort.)": 0.6727
+      },
+      {
+        "model": "Rastgele orman",
+        "aday": "v1",
+        "f1_macro (CV ort.)": 0.7404,
+        "std": 0.0259,
+        "iyileşme (eşleşmiş ort.)": 0.0,
+        "iyi katman": "0/5",
+        "kabul": "(v1)",
+        "pr_auc (CV ort.)": 0.6168,
+        "recall (CV ort.)": 0.5598,
+        "precision (CV ort.)": 0.5741
+      },
+      {
+        "model": "Rastgele orman",
+        "aday": "P1 log",
+        "f1_macro (CV ort.)": 0.7404,
+        "std": 0.0259,
+        "iyileşme (eşleşmiş ort.)": 0.0,
+        "iyi katman": "0/5",
+        "kabul": "✗",
+        "pr_auc (CV ort.)": 0.6168,
+        "recall (CV ort.)": 0.5598,
+        "precision (CV ort.)": 0.5741
+      },
+      {
+        "model": "Rastgele orman",
+        "aday": "P2 nadir",
+        "f1_macro (CV ort.)": 0.7401,
+        "std": 0.0261,
+        "iyileşme (eşleşmiş ort.)": -0.0003,
+        "iyi katman": "1/5",
+        "kabul": "✗",
+        "pr_auc (CV ort.)": 0.6134,
+        "recall (CV ort.)": 0.5583,
+        "precision (CV ort.)": 0.5747
+      },
+      {
+        "model": "Rastgele orman",
+        "aday": "F1 gruplar",
+        "f1_macro (CV ort.)": 0.7399,
+        "std": 0.0267,
+        "iyileşme (eşleşmiş ort.)": -0.0005,
+        "iyi katman": "2/5",
+        "kabul": "✗",
+        "pr_auc (CV ort.)": 0.6181,
+        "recall (CV ort.)": 0.56,
+        "precision (CV ort.)": 0.5731
+      },
+      {
+        "model": "Rastgele orman",
+        "aday": "F2 oranlar",
+        "f1_macro (CV ort.)": 0.7429,
+        "std": 0.0228,
+        "iyileşme (eşleşmiş ort.)": 0.0025,
+        "iyi katman": "3/5",
+        "kabul": "✗",
+        "pr_auc (CV ort.)": 0.61,
+        "recall (CV ort.)": 0.5476,
+        "precision (CV ort.)": 0.5892
+      },
+      {
+        "model": "Rastgele orman",
+        "aday": "hepsi",
+        "f1_macro (CV ort.)": 0.7382,
+        "std": 0.0231,
+        "iyileşme (eşleşmiş ort.)": -0.0022,
+        "iyi katman": "3/5",
+        "kabul": "✗",
+        "pr_auc (CV ort.)": 0.6084,
+        "recall (CV ort.)": 0.5504,
+        "precision (CV ort.)": 0.5722
+      },
+      {
+        "model": "ANN (64, 32), alpha=0,1",
+        "aday": "v1",
+        "f1_macro (CV ort.)": 0.7659,
+        "std": 0.0245,
+        "iyileşme (eşleşmiş ort.)": 0.0,
+        "iyi katman": "0/5",
+        "kabul": "(v1)",
+        "pr_auc (CV ort.)": 0.6727,
+        "recall (CV ort.)": 0.5541,
+        "precision (CV ort.)": 0.6626
+      },
+      {
+        "model": "ANN (64, 32), alpha=0,1",
+        "aday": "P1 log",
+        "f1_macro (CV ort.)": 0.7571,
+        "std": 0.0353,
+        "iyileşme (eşleşmiş ort.)": -0.0088,
+        "iyi katman": "1/5",
+        "kabul": "✗",
+        "pr_auc (CV ort.)": 0.6653,
+        "recall (CV ort.)": 0.554,
+        "precision (CV ort.)": 0.6413
+      },
+      {
+        "model": "ANN (64, 32), alpha=0,1",
+        "aday": "P2 nadir",
+        "f1_macro (CV ort.)": 0.762,
+        "std": 0.0336,
+        "iyileşme (eşleşmiş ort.)": -0.0039,
+        "iyi katman": "2/5",
+        "kabul": "✗",
+        "pr_auc (CV ort.)": 0.6764,
+        "recall (CV ort.)": 0.5548,
+        "precision (CV ort.)": 0.6526
+      },
+      {
+        "model": "ANN (64, 32), alpha=0,1",
+        "aday": "F1 gruplar",
+        "f1_macro (CV ort.)": 0.7556,
+        "std": 0.0347,
+        "iyileşme (eşleşmiş ort.)": -0.0103,
+        "iyi katman": "1/5",
+        "kabul": "✗",
+        "pr_auc (CV ort.)": 0.6742,
+        "recall (CV ort.)": 0.5447,
+        "precision (CV ort.)": 0.6571
+      },
+      {
+        "model": "ANN (64, 32), alpha=0,1",
+        "aday": "F2 oranlar",
+        "f1_macro (CV ort.)": 0.7605,
+        "std": 0.0254,
+        "iyileşme (eşleşmiş ort.)": -0.0054,
+        "iyi katman": "0/5",
+        "kabul": "✗",
+        "pr_auc (CV ort.)": 0.6618,
+        "recall (CV ort.)": 0.5507,
+        "precision (CV ort.)": 0.6503
+      },
+      {
+        "model": "ANN (64, 32), alpha=0,1",
+        "aday": "hepsi",
+        "f1_macro (CV ort.)": 0.7619,
+        "std": 0.0238,
+        "iyileşme (eşleşmiş ort.)": -0.004,
+        "iyi katman": "1/5",
+        "kabul": "✗",
+        "pr_auc (CV ort.)": 0.6694,
+        "recall (CV ort.)": 0.5485,
+        "precision (CV ort.)": 0.6562
+      }
+    ],
+    "karar": {
+      "kural_saglayan_cift": 1,
+      "v2_model": "ANN (64, 32), alpha=0,1",
+      "v2_aday": "v1",
+      "v2_cv": 0.7659,
+      "v1_en_iyi_model": "ANN (64, 32), alpha=0,1",
+      "v1_en_iyi_cv": 0.7659,
+      "v1_kaliyor": true
+    }
+  },
+  "regresyon": {
+    "tablo": [
+      {
+        "model": "Ridge (alpha=1)",
+        "aday": "v1",
+        "rmse_log (CV ort.)": 0.4184,
+        "std": 0.0773,
+        "iyileşme (eşleşmiş ort.)": 0.0,
+        "iyi katman": "0/5",
+        "kabul": "(v1)",
+        "r2_log (CV ort.)": 0.7677,
+        "mae_s (CV ort.)": 12.6017
+      },
+      {
+        "model": "Ridge (alpha=1)",
+        "aday": "P1 log",
+        "rmse_log (CV ort.)": 0.423,
+        "std": 0.0886,
+        "iyileşme (eşleşmiş ort.)": -0.0046,
+        "iyi katman": "1/5",
+        "kabul": "✗",
+        "r2_log (CV ort.)": 0.7615,
+        "mae_s (CV ort.)": 8.0038
+      },
+      {
+        "model": "Ridge (alpha=1)",
+        "aday": "P2 nadir",
+        "rmse_log (CV ort.)": 0.4184,
+        "std": 0.0773,
+        "iyileşme (eşleşmiş ort.)": 0.0,
+        "iyi katman": "4/5",
+        "kabul": "✓",
+        "r2_log (CV ort.)": 0.7677,
+        "mae_s (CV ort.)": 12.602
+      },
+      {
+        "model": "Ridge (alpha=1)",
+        "aday": "F1 gruplar",
+        "rmse_log (CV ort.)": 0.4184,
+        "std": 0.0773,
+        "iyileşme (eşleşmiş ort.)": 0.0,
+        "iyi katman": "2/5",
+        "kabul": "✗",
+        "r2_log (CV ort.)": 0.7677,
+        "mae_s (CV ort.)": 12.5886
+      },
+      {
+        "model": "Ridge (alpha=1)",
+        "aday": "F2 oranlar",
+        "rmse_log (CV ort.)": 0.3846,
+        "std": 0.0824,
+        "iyileşme (eşleşmiş ort.)": 0.0338,
+        "iyi katman": "5/5",
+        "kabul": "✓",
+        "r2_log (CV ort.)": 0.8033,
+        "mae_s (CV ort.)": 9.2297
+      },
+      {
+        "model": "Ridge (alpha=1)",
+        "aday": "hepsi",
+        "rmse_log (CV ort.)": 0.4033,
+        "std": 0.0854,
+        "iyileşme (eşleşmiş ort.)": 0.0151,
+        "iyi katman": "5/5",
+        "kabul": "✓",
+        "r2_log (CV ort.)": 0.7835,
+        "mae_s (CV ort.)": 7.8715
+      },
+      {
+        "model": "Rastgele orman",
+        "aday": "v1",
+        "rmse_log (CV ort.)": 0.3405,
+        "std": 0.0489,
+        "iyileşme (eşleşmiş ort.)": 0.0,
+        "iyi katman": "0/5",
+        "kabul": "(v1)",
+        "r2_log (CV ort.)": 0.8464,
+        "mae_s (CV ort.)": 6.6511
+      },
+      {
+        "model": "Rastgele orman",
+        "aday": "P1 log",
+        "rmse_log (CV ort.)": 0.3405,
+        "std": 0.0489,
+        "iyileşme (eşleşmiş ort.)": 0.0,
+        "iyi katman": "0/5",
+        "kabul": "✗",
+        "r2_log (CV ort.)": 0.8464,
+        "mae_s (CV ort.)": 6.6511
+      },
+      {
+        "model": "Rastgele orman",
+        "aday": "P2 nadir",
+        "rmse_log (CV ort.)": 0.3406,
+        "std": 0.0488,
+        "iyileşme (eşleşmiş ort.)": -0.0001,
+        "iyi katman": "2/5",
+        "kabul": "✗",
+        "r2_log (CV ort.)": 0.8463,
+        "mae_s (CV ort.)": 6.657
+      },
+      {
+        "model": "Rastgele orman",
+        "aday": "F1 gruplar",
+        "rmse_log (CV ort.)": 0.3424,
+        "std": 0.0572,
+        "iyileşme (eşleşmiş ort.)": -0.0019,
+        "iyi katman": "4/5",
+        "kabul": "✗",
+        "r2_log (CV ort.)": 0.8442,
+        "mae_s (CV ort.)": 6.6834
+      },
+      {
+        "model": "Rastgele orman",
+        "aday": "F2 oranlar",
+        "rmse_log (CV ort.)": 0.3439,
+        "std": 0.055,
+        "iyileşme (eşleşmiş ort.)": -0.0034,
+        "iyi katman": "3/5",
+        "kabul": "✗",
+        "r2_log (CV ort.)": 0.8431,
+        "mae_s (CV ort.)": 6.6776
+      },
+      {
+        "model": "Rastgele orman",
+        "aday": "hepsi",
+        "rmse_log (CV ort.)": 0.343,
+        "std": 0.0583,
+        "iyileşme (eşleşmiş ort.)": -0.0024,
+        "iyi katman": "3/5",
+        "kabul": "✗",
+        "r2_log (CV ort.)": 0.8436,
+        "mae_s (CV ort.)": 6.6791
+      },
+      {
+        "model": "MLP (128, 64), alpha=0,1",
+        "aday": "v1",
+        "rmse_log (CV ort.)": 0.3051,
+        "std": 0.0425,
+        "iyileşme (eşleşmiş ort.)": 0.0,
+        "iyi katman": "0/5",
+        "kabul": "(v1)",
+        "r2_log (CV ort.)": 0.8769,
+        "mae_s (CV ort.)": 6.2434
+      },
+      {
+        "model": "MLP (128, 64), alpha=0,1",
+        "aday": "P1 log",
+        "rmse_log (CV ort.)": 0.3079,
+        "std": 0.0547,
+        "iyileşme (eşleşmiş ort.)": -0.0029,
+        "iyi katman": "3/5",
+        "kabul": "✗",
+        "r2_log (CV ort.)": 0.8746,
+        "mae_s (CV ort.)": 6.3713
+      },
+      {
+        "model": "MLP (128, 64), alpha=0,1",
+        "aday": "P2 nadir",
+        "rmse_log (CV ort.)": 0.3091,
+        "std": 0.0387,
+        "iyileşme (eşleşmiş ort.)": -0.0041,
+        "iyi katman": "1/5",
+        "kabul": "✗",
+        "r2_log (CV ort.)": 0.8736,
+        "mae_s (CV ort.)": 6.8318
+      },
+      {
+        "model": "MLP (128, 64), alpha=0,1",
+        "aday": "F1 gruplar",
+        "rmse_log (CV ort.)": 0.3081,
+        "std": 0.044,
+        "iyileşme (eşleşmiş ort.)": -0.003,
+        "iyi katman": "2/5",
+        "kabul": "✗",
+        "r2_log (CV ort.)": 0.8744,
+        "mae_s (CV ort.)": 6.7
+      },
+      {
+        "model": "MLP (128, 64), alpha=0,1",
+        "aday": "F2 oranlar",
+        "rmse_log (CV ort.)": 0.3239,
+        "std": 0.0735,
+        "iyileşme (eşleşmiş ort.)": -0.0189,
+        "iyi katman": "3/5",
+        "kabul": "✗",
+        "r2_log (CV ort.)": 0.8597,
+        "mae_s (CV ort.)": 7.5883
+      },
+      {
+        "model": "MLP (128, 64), alpha=0,1",
+        "aday": "hepsi",
+        "rmse_log (CV ort.)": 0.315,
+        "std": 0.0585,
+        "iyileşme (eşleşmiş ort.)": -0.0099,
+        "iyi katman": "2/5",
+        "kabul": "✗",
+        "r2_log (CV ort.)": 0.8686,
+        "mae_s (CV ort.)": 6.5357
+      }
+    ],
+    "karar": {
+      "kural_saglayan_cift": 3,
+      "v2_model": "MLP (128, 64), alpha=0,1",
+      "v2_aday": "v1",
+      "v2_cv": 0.3051,
+      "v1_en_iyi_model": "MLP (128, 64), alpha=0,1",
+      "v1_en_iyi_cv": 0.3051,
+      "v1_kaliyor": true
+    }
+  },
+  "iz_ozellikleri_betimleme": [
+    {
+      "model": "Lojistik regresyon",
+      "X": "yalnız kurulum (v1)",
+      "macro-F1 (CV)": "0.733 ± 0.037",
+      "recall (CV)": 0.453,
+      "PR-AUC (CV)": 0.638
+    },
+    {
+      "model": "Lojistik regresyon",
+      "X": "kurulum + 10 iz",
+      "macro-F1 (CV)": "0.812 ± 0.012",
+      "recall (CV)": 0.622,
+      "PR-AUC (CV)": 0.744
+    },
+    {
+      "model": "Lojistik regresyon",
+      "X": "kurulum + 8 iz (sızıntı adayları yok)",
+      "macro-F1 (CV)": "0.810 ± 0.012",
+      "recall (CV)": 0.619,
+      "PR-AUC (CV)": 0.745
+    },
+    {
+      "model": "Rastgele orman",
+      "X": "yalnız kurulum (v1)",
+      "macro-F1 (CV)": "0.740 ± 0.026",
+      "recall (CV)": 0.56,
+      "PR-AUC (CV)": 0.617
+    },
+    {
+      "model": "Rastgele orman",
+      "X": "kurulum + 10 iz",
+      "macro-F1 (CV)": "0.859 ± 0.021",
+      "recall (CV)": 0.75,
+      "PR-AUC (CV)": 0.848
+    },
+    {
+      "model": "Rastgele orman",
+      "X": "kurulum + 8 iz (sızıntı adayları yok)",
+      "macro-F1 (CV)": "0.841 ± 0.006",
+      "recall (CV)": 0.675,
+      "PR-AUC (CV)": 0.827
+    },
+    {
+      "model": "ANN (64, 32), alpha=0,1",
+      "X": "yalnız kurulum (v1)",
+      "macro-F1 (CV)": "0.766 ± 0.025",
+      "recall (CV)": 0.554,
+      "PR-AUC (CV)": 0.673
+    },
+    {
+      "model": "ANN (64, 32), alpha=0,1",
+      "X": "kurulum + 10 iz",
+      "macro-F1 (CV)": "0.860 ± 0.014",
+      "recall (CV)": 0.79,
+      "PR-AUC (CV)": 0.832
+    },
+    {
+      "model": "ANN (64, 32), alpha=0,1",
+      "X": "kurulum + 8 iz (sızıntı adayları yok)",
+      "macro-F1 (CV)": "0.851 ± 0.014",
+      "recall (CV)": 0.751,
+      "PR-AUC (CV)": 0.826
+    }
+  ]
+}

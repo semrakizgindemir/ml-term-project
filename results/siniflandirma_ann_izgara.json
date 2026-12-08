@@ -1,0 +1,168 @@
+{
+  "en_iyi_parametreler": {
+    "model__alpha": "0.1",
+    "model__hidden_layer_sizes": "(64, 32)"
+  },
+  "izgara": [
+    {
+      "katman": "(16,)",
+      "alpha": 0.0001,
+      "macro-F1 eğitim": 0.777,
+      "macro-F1 CV": 0.76,
+      "precision CV": 0.679,
+      "recall CV": 0.522,
+      "PR-AUC CV": 0.664,
+      "sıra": 5
+    },
+    {
+      "katman": "(64,)",
+      "alpha": 0.0001,
+      "macro-F1 eğitim": 0.793,
+      "macro-F1 CV": 0.765,
+      "precision CV": 0.678,
+      "recall CV": 0.542,
+      "PR-AUC CV": 0.684,
+      "sıra": 2
+    },
+    {
+      "katman": "(64, 32)",
+      "alpha": 0.0001,
+      "macro-F1 eğitim": 0.787,
+      "macro-F1 CV": 0.762,
+      "precision CV": 0.668,
+      "recall CV": 0.54,
+      "PR-AUC CV": 0.668,
+      "sıra": 4
+    },
+    {
+      "katman": "(128, 64)",
+      "alpha": 0.0001,
+      "macro-F1 eğitim": 0.802,
+      "macro-F1 CV": 0.754,
+      "precision CV": 0.658,
+      "recall CV": 0.545,
+      "PR-AUC CV": 0.674,
+      "sıra": 9
+    },
+    {
+      "katman": "(16,)",
+      "alpha": 0.01,
+      "macro-F1 eğitim": 0.768,
+      "macro-F1 CV": 0.754,
+      "precision CV": 0.685,
+      "recall CV": 0.503,
+      "PR-AUC CV": 0.659,
+      "sıra": 10
+    },
+    {
+      "katman": "(64,)",
+      "alpha": 0.01,
+      "macro-F1 eğitim": 0.79,
+      "macro-F1 CV": 0.758,
+      "precision CV": 0.678,
+      "recall CV": 0.531,
+      "PR-AUC CV": 0.68,
+      "sıra": 6
+    },
+    {
+      "katman": "(64, 32)",
+      "alpha": 0.01,
+      "macro-F1 eğitim": 0.795,
+      "macro-F1 CV": 0.763,
+      "precision CV": 0.67,
+      "recall CV": 0.543,
+      "PR-AUC CV": 0.676,
+      "sıra": 3
+    },
+    {
+      "katman": "(128, 64)",
+      "alpha": 0.01,
+      "macro-F1 eğitim": 0.798,
+      "macro-F1 CV": 0.754,
+      "precision CV": 0.668,
+      "recall CV": 0.527,
+      "PR-AUC CV": 0.672,
+      "sıra": 11
+    },
+    {
+      "katman": "(16,)",
+      "alpha": 0.1,
+      "macro-F1 eğitim": 0.773,
+      "macro-F1 CV": 0.756,
+      "precision CV": 0.689,
+      "recall CV": 0.507,
+      "PR-AUC CV": 0.662,
+      "sıra": 8
+    },
+    {
+      "katman": "(64,)",
+      "alpha": 0.1,
+      "macro-F1 eğitim": 0.782,
+      "macro-F1 CV": 0.757,
+      "precision CV": 0.692,
+      "recall CV": 0.51,
+      "PR-AUC CV": 0.674,
+      "sıra": 7
+    },
+    {
+      "katman": "(64, 32)",
+      "alpha": 0.1,
+      "macro-F1 eğitim": 0.792,
+      "macro-F1 CV": 0.766,
+      "precision CV": 0.663,
+      "recall CV": 0.554,
+      "PR-AUC CV": 0.673,
+      "sıra": 1
+    },
+    {
+      "katman": "(128, 64)",
+      "alpha": 0.1,
+      "macro-F1 eğitim": 0.793,
+      "macro-F1 CV": 0.753,
+      "precision CV": 0.667,
+      "recall CV": 0.522,
+      "PR-AUC CV": 0.669,
+      "sıra": 12
+    },
+    {
+      "katman": "(16,)",
+      "alpha": 1.0,
+      "macro-F1 eğitim": 0.7,
+      "macro-F1 CV": 0.687,
+      "precision CV": 0.742,
+      "recall CV": 0.337,
+      "PR-AUC CV": 0.625,
+      "sıra": 15
+    },
+    {
+      "katman": "(64,)",
+      "alpha": 1.0,
+      "macro-F1 eğitim": 0.693,
+      "macro-F1 CV": 0.679,
+      "precision CV": 0.762,
+      "recall CV": 0.313,
+      "PR-AUC CV": 0.621,
+      "sıra": 16
+    },
+    {
+      "katman": "(64, 32)",
+      "alpha": 1.0,
+      "macro-F1 eğitim": 0.749,
+      "macro-F1 CV": 0.728,
+      "precision CV": 0.697,
+      "recall CV": 0.443,
+      "PR-AUC CV": 0.648,
+      "sıra": 14
+    },
+    {
+      "katman": "(128, 64)",
+      "alpha": 1.0,
+      "macro-F1 eğitim": 0.767,
+      "macro-F1 CV": 0.747,
+      "precision CV": 0.669,
+      "recall CV": 0.502,
+      "PR-AUC CV": 0.657,
+      "sıra": 13
+    }
+  ]
+}

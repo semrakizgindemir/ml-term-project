@@ -1,0 +1,65 @@
+{
+  "Baseline (hep kanmadı)": {
+    "macro-F1 CV": 0.457,
+    "macro-F1 eğitim": 0.457,
+    "macro-F1 test": 0.459,
+    "accuracy test": 0.848,
+    "precision test": 0.0,
+    "recall test": 0.0,
+    "F1 test": 0.0
+  },
+  "Lojistik regresyon": {
+    "macro-F1 CV": 0.733,
+    "macro-F1 eğitim": 0.742,
+    "macro-F1 test": 0.731,
+    "accuracy test": 0.87,
+    "precision test": 0.588,
+    "recall test": 0.496,
+    "F1 test": 0.538
+  },
+  "Lojistik regresyon (balanced)": {
+    "macro-F1 CV": 0.704,
+    "macro-F1 eğitim": 0.712,
+    "macro-F1 test": 0.666,
+    "accuracy test": 0.739,
+    "precision test": 0.357,
+    "recall test": 0.894,
+    "F1 test": 0.51
+  },
+  "Rastgele orman (sınırsız derinlik)": {
+    "macro-F1 CV": 0.74,
+    "macro-F1 eğitim": 0.986,
+    "macro-F1 test": 0.731,
+    "accuracy test": 0.85,
+    "precision test": 0.505,
+    "recall test": 0.609,
+    "F1 test": 0.552
+  },
+  "Rastgele orman (sınırlı)": {
+    "macro-F1 CV": 0.631,
+    "macro-F1 eğitim": 0.669,
+    "macro-F1 test": 0.665,
+    "accuracy test": 0.875,
+    "precision test": 0.742,
+    "recall test": 0.274,
+    "F1 test": 0.401
+  },
+  "Rastgele orman (sınırlı, balanced)": {
+    "macro-F1 CV": 0.71,
+    "macro-F1 eğitim": 0.735,
+    "macro-F1 test": 0.653,
+    "accuracy test": 0.726,
+    "precision test": 0.344,
+    "recall test": 0.879,
+    "F1 test": 0.494
+  },
+  "ANN (MLP) (64, 32), alpha=0.1": {
+    "macro-F1 CV": 0.766,
+    "macro-F1 eğitim": 0.791,
+    "macro-F1 test": 0.745,
+    "accuracy test": 0.877,
+    "precision test": 0.615,
+    "recall test": 0.518,
+    "F1 test": 0.562
+  }
+}

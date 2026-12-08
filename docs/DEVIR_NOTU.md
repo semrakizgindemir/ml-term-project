@@ -1,3 +1,5 @@
+> **Eski not (6 Aralık):** güncel durum için `decisions.md`'ye bakın.
+
 # DEVİR NOTU: yeni sohbete başlarken ilk okunacak dosya
 
 Hazırlanma tarihi: **6 Aralık 2026**. Teslim: **20 Aralık 2026, 23:59**. Kalan: 14 gün.

@@ -1,0 +1,81 @@
+{
+  "ridge_en_iyi_alpha": 1.0,
+  "mlp_en_iyi": {
+    "regressor__model__alpha": "0.1",
+    "regressor__model__hidden_layer_sizes": "(128, 64)"
+  },
+  "mlp_izgara": [
+    {
+      "katman": "(32,)",
+      "alpha": 0.0001,
+      "rmse_egitim": 0.2528,
+      "rmse_cv": 0.3206
+    },
+    {
+      "katman": "(64, 32)",
+      "alpha": 0.0001,
+      "rmse_egitim": 0.2331,
+      "rmse_cv": 0.3211
+    },
+    {
+      "katman": "(128, 64)",
+      "alpha": 0.0001,
+      "rmse_egitim": 0.2172,
+      "rmse_cv": 0.3129
+    },
+    {
+      "katman": "(32,)",
+      "alpha": 0.01,
+      "rmse_egitim": 0.2547,
+      "rmse_cv": 0.3149
+    },
+    {
+      "katman": "(64, 32)",
+      "alpha": 0.01,
+      "rmse_egitim": 0.2282,
+      "rmse_cv": 0.3175
+    },
+    {
+      "katman": "(128, 64)",
+      "alpha": 0.01,
+      "rmse_egitim": 0.2277,
+      "rmse_cv": 0.3106
+    },
+    {
+      "katman": "(32,)",
+      "alpha": 0.1,
+      "rmse_egitim": 0.2659,
+      "rmse_cv": 0.3141
+    },
+    {
+      "katman": "(64, 32)",
+      "alpha": 0.1,
+      "rmse_egitim": 0.2521,
+      "rmse_cv": 0.3098
+    },
+    {
+      "katman": "(128, 64)",
+      "alpha": 0.1,
+      "rmse_egitim": 0.2467,
+      "rmse_cv": 0.3051
+    },
+    {
+      "katman": "(32,)",
+      "alpha": 1.0,
+      "rmse_egitim": 0.3139,
+      "rmse_cv": 0.3364
+    },
+    {
+      "katman": "(64, 32)",
+      "alpha": 1.0,
+      "rmse_egitim": 0.3012,
+      "rmse_cv": 0.322
+    },
+    {
+      "katman": "(128, 64)",
+      "alpha": 1.0,
+      "rmse_egitim": 0.3,
+      "rmse_cv": 0.3249
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "k": 4,
+  "k_tablosu": [
+    {
+      "k": 2,
+      "inertia": 258294.7912,
+      "silhouette": 0.221,
+      "Davies–Bouldin": 1.6129,
+      "Calinski–Harabasz": 8558.3543,
+      "en küçük küme payı": 0.4648,
+      "inertia düşüşü (%)": NaN,
+      "silhouette (log'suz)": 0.3967,
+      "en küçük küme payı (log'suz)": 0.2411
+    },
+    {
+      "k": 3,
+      "inertia": 205033.8302,
+      "silhouette": 0.2564,
+      "Davies–Bouldin": 1.4347,
+      "Calinski–Harabasz": 8809.738,
+      "en küçük küme payı": 0.112,
+      "inertia düşüşü (%)": 20.6202,
+      "silhouette (log'suz)": 0.4292,
+      "en küçük küme payı (log'suz)": 0.0509
+    },
+    {
+      "k": 4,
+      "inertia": 179993.0284,
+      "silhouette": 0.2804,
+      "Davies–Bouldin": 1.2635,
+      "Calinski–Harabasz": 7910.7297,
+      "en küçük küme payı": 0.0579,
+      "inertia düşüşü (%)": 12.213,
+      "silhouette (log'suz)": 0.3765,
+      "en küçük küme payı (log'suz)": 0.0245
+    },
+    {
+      "k": 5,
+      "inertia": 158077.8013,
+      "silhouette": 0.2678,
+      "Davies–Bouldin": 1.3478,
+      "Calinski–Harabasz": 7667.6587,
+      "en küçük küme payı": 0.0579,
+      "inertia düşüşü (%)": 12.1756,
+      "silhouette (log'suz)": 0.3359,
+      "en küçük küme payı (log'suz)": 0.0244
+    },
+    {
+      "k": 6,
+      "inertia": 143185.1155,
+      "silhouette": 0.2615,
+      "Davies–Bouldin": 1.4019,
+      "Calinski–Harabasz": 7319.4127,
+      "en küçük küme payı": 0.0579,
+      "inertia düşüşü (%)": 9.4211,
+      "silhouette (log'suz)": 0.3387,
+      "en küçük küme payı (log'suz)": 0.0007
+    },
+    {
+      "k": 7,
+      "inertia": 130449.3875,
+      "silhouette": 0.2734,
+      "Davies–Bouldin": 1.3,
+      "Calinski–Harabasz": 7123.0364,
+      "en küçük küme payı": 0.0508,
+      "inertia düşüşü (%)": 8.8946,
+      "silhouette (log'suz)": 0.339,
+      "en küçük küme payı (log'suz)": 0.0007
+    },
+    {
+      "k": 8,
+      "inertia": 121479.4679,
+      "silhouette": 0.2602,
+      "Davies–Bouldin": 1.3486,
+      "Calinski–Harabasz": 6833.6689,
+      "en küçük küme payı": 0.0495,
+      "inertia düşüşü (%)": 6.8762,
+      "silhouette (log'suz)": 0.3084,
+      "en küçük küme payı (log'suz)": 0.0006
+    },
+    {
+      "k": 9,
+      "inertia": 114686.6537,
+      "silhouette": 0.2465,
+      "Davies–Bouldin": 1.3099,
+      "Calinski–Harabasz": 6528.24,
+      "en küçük küme payı": 0.0251,
+      "inertia düşüşü (%)": 5.5917,
+      "silhouette (log'suz)": 0.2812,
+      "en küçük küme payı (log'suz)": 0.0007
+    },
+    {
+      "k": 10,
+      "inertia": 108342.504,
+      "silhouette": 0.2564,
+      "Davies–Bouldin": 1.2506,
+      "Calinski–Harabasz": 6313.6693,
+      "en küçük küme payı": 0.0215,
+      "inertia düşüşü (%)": 5.5317,
+      "silhouette (log'suz)": 0.2895,
+      "en küçük küme payı (log'suz)": 0.0006
+    }
+  ],
+  "kararlilik": [
+    {
+      "k": 2,
+      "ARI (farklı başlangıç)": 0.6318,
+      "ARI (görev yarısı A ↔ B)": 0.8372
+    },
+    {
+      "k": 3,
+      "ARI (farklı başlangıç)": 0.9962,
+      "ARI (görev yarısı A ↔ B)": 0.7145
+    },
+    {
+      "k": 4,
+      "ARI (farklı başlangıç)": 0.5728,
+      "ARI (görev yarısı A ↔ B)": 0.4586
+    },
+    {
+      "k": 5,
+      "ARI (farklı başlangıç)": 0.758,
+      "ARI (görev yarısı A ↔ B)": 0.5618
+    },
+    {
+      "k": 6,
+      "ARI (farklı başlangıç)": 0.7984,
+      "ARI (görev yarısı A ↔ B)": 0.7303
+    },
+    {
+      "k": 7,
+      "ARI (farklı başlangıç)": 0.8537,
+      "ARI (görev yarısı A ↔ B)": 0.5948
+    },
+    {
+      "k": 8,
+      "ARI (farklı başlangıç)": 0.7695,
+      "ARI (görev yarısı A ↔ B)": 0.5017
+    },
+    {
+      "k": 9,
+      "ARI (farklı başlangıç)": 0.8378,
+      "ARI (görev yarısı A ↔ B)": 0.6336
+    },
+    {
+      "k": 10,
+      "ARI (farklı başlangıç)": 0.9009,
+      "ARI (görev yarısı A ↔ B)": 0.6401
+    }
+  ],
+  "kume_boyutlari_egitim": [
+    {
+      "küme": 0,
+      "kayıt": 2937,
+      "pay (%)": 11.2
+    },
+    {
+      "küme": 1,
+      "kayıt": 11905,
+      "pay (%)": 45.2
+    },
+    {
+      "küme": 2,
+      "kayıt": 1524,
+      "pay (%)": 5.8
+    },
+    {
+      "küme": 3,
+      "kayıt": 9962,
+      "pay (%)": 37.8
+    }
+  ],
+  "kume_ozeti": [
+    {
+      "kume": 0,
+      "kayit": 2937,
+      "kandi_orani": 0.012,
+      "gorev_basarisi": 0.039,
+      "ortanca_sure_sn": 2.113
+    },
+    {
+      "kume": 1,
+      "kayit": 11905,
+      "kandi_orani": 0.107,
+      "gorev_basarisi": 0.695,
+      "ortanca_sure_sn": 5.831
+    },
+    {
+      "kume": 2,
+      "kayit": 1524,
+      "kandi_orani": 0.61,
+      "gorev_basarisi": 0.488,
+      "ortanca_sure_sn": 7.125
+    },
+    {
+      "kume": 3,
+      "kayit": 9962,
+      "kandi_orani": 0.194,
+      "gorev_basarisi": 0.522,
+      "ortanca_sure_sn": 14.946
+    }
+  ],
+  "silhouette_egitim": 0.2804170635658866,
+  "silhouette_test": 0.3268138659244307,
+  "duyarlilik_11_ozellik": {
+    "silhouette": 0.2772694965848984,
+    "ari_ana": 0.6071170055158399,
+    "ozet": [
+      {
+        "kume": 0,
+        "kayit": 2934,
+        "kandi_orani": 0.012,
+        "gorev_basarisi": 0.039,
+        "ortanca_sure_sn": 2.107
+      },
+      {
+        "kume": 1,
+        "kayit": 12101,
+        "kandi_orani": 0.157,
+        "gorev_basarisi": 0.674,
+        "ortanca_sure_sn": 5.751
+      },
+      {
+        "kume": 2,
+        "kayit": 7616,
+        "kandi_orani": 0.207,
+        "gorev_basarisi": 0.583,
+        "ortanca_sure_sn": 12.853
+      },
+      {
+        "kume": 3,
+        "kayit": 3677,
+        "kandi_orani": 0.177,
+        "gorev_basarisi": 0.442,
+        "ortanca_sure_sn": 18.252
+      }
+    ]
+  },
+  "pay_egitim": [
+    0.1115542388331814,
+    0.45218018839258584,
+    0.05788514129443938,
+    0.3783804314797934
+  ],
+  "pay_test": [
+    0.09719654959950709,
+    0.42205791743684534,
+    0.1486444855206408,
+    0.3321010474430068
+  ],
+  "pca_aciklanan_varyans": [
+    0.40100159959928944,
+    0.14445626354278088
+  ]
+}

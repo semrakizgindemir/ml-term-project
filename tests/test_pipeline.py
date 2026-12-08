@@ -55,3 +55,13 @@ def test_cv_summary_format():
     res = {"test_f1": [0.5, 0.7], "train_f1": [0.9, 0.9], "fit_time": [1.0, 1.0]}
     out = cv_summary(res)
     assert out == {"f1 (CV)": "0.600 ± 0.100", "f1 (eğitim)": "0.900"}
+
+
+def test_log_numeric_applies_log1p_then_scales():
+    df = pd.DataFrame({"a": [0.0, 1.0, 9.0, 99.0], "c": ["x", "y", "x", "y"]})
+    pre = build_preprocessor(["a"], ["c"], log_numeric=True).fit(df)
+    out = pre.transform(df)
+    z = np.log1p(df["a"].to_numpy())
+    assert np.allclose(out[:, 0], (z - z.mean()) / z.std())
+    # eğitimde görülmeyen kategori + log: hata vermez
+    pre.transform(pd.DataFrame({"a": [5.0], "c": ["unseen"]}))

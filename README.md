@@ -20,14 +20,14 @@ ve bu davranışı ne belirliyor?**
 Sınır: Kayıtlarda ajanın iç ayarları (sıcaklık, hafıza, sistem istemi) değiştirilerek yapılmış deney yoktur.
 "Parametre etkisi" yalnız model, savunma yöntemi ve saldırı türü üzerinden incelenir.
 
-> Proje durumu ve kararlar için: [`docs/DEVIR_NOTU.md`](docs/DEVIR_NOTU.md), yol haritası: [`docs/ROADMAP.md`](docs/ROADMAP.md).
+> Kararlar ve gerekçeleri: [`docs/decisions.md`](docs/decisions.md).
 
 ## Klasör yapısı
 
 ```
 data/raw/            Ham veri (repoya girmez; aşağıdaki adımla indirilir)
 data/processed/      Ara çıktılar (repoya girmez)
-notebooks/           01_eda → 02_classification → 03_regression → 04_clustering
+notebooks/           01_eda → 02_classification → 03_regression → 04_clustering → 05_feature_engineering
 src/mltp/            Ortak kod: config (seed, yollar), ön işleme pipeline'ı, metrikler
 tests/               Sızıntı ve pipeline duman testleri
 reports/figures/     Rapora girecek grafikler (PNG)
@@ -42,7 +42,7 @@ docs/                Yol haritası ve karar günlüğü
 ```bash
 uv sync                 # Python 3.12 ortamı + bağımlılıklar
 uv run pytest           # duman testleri
-uv run jupyter lab      # notebook'lar ("Python (mltp)" çekirdeği)
+uv run jupyter lab      # notebook'ları numara sırasıyla çalıştırın
 ```
 
 ## Google Colab'da çalıştırma

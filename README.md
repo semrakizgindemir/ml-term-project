@@ -55,9 +55,13 @@ import os
 import sys
 
 if "google.colab" in sys.modules:
-    get_ipython().system("git clone https://github.com/semrakizgindemir/ml-term-project.git")
-    os.chdir("ml-term-project")
-    get_ipython().system("pip install -q -e .")
+    if not os.path.isdir("src/mltp"):
+        if not os.path.isdir("ml-term-project"):
+            get_ipython().system("git clone https://github.com/semrakizgindemir/ml-term-project.git")
+        os.chdir("ml-term-project")
+    # Colab'daki scikit-learn eski; sonuçları üreten sürüm kurulur.
+    get_ipython().system("pip install -q scikit-learn==1.9.1")
+    sys.path.insert(0, os.path.abspath("src"))
 ```
 
 Ham veri (AgentDojo `runs/`) ve tablo, notebook'ta `ensure_table()` ile eksikse otomatik indirilip kurulur

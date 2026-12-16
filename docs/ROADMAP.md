@@ -10,7 +10,7 @@ Teslim = el yazısı rapor (CamScanner PDF → Teams) + kâğıt asılları elde
 ## Takvim
 
 > **Güncelleme (6 Aralık):** Veri seçimi uzadığı için takvim kaydı. Veri: **AgentDojo çalışma kayıtları**
-> (seçildi). Ayrıntılı durum ve kararlar: [`DEVIR_NOTU.md`](DEVIR_NOTU.md).
+> (seçildi). Ayrıntılı durum ve kararlar: [`decisions.md`](decisions.md).
 
 | Faz | Tarih | Çıktı | Bitti mi? |
 |-----|-------|-------|-----------|

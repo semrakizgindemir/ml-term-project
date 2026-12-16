@@ -21,3 +21,8 @@ data/processed/*
 .DS_Store
 .vscode/
 .idea/
+
+# Kişisel çalışma notları (yalnız yerelde)
+docs/DEVIR_NOTU.md
+docs/rapor-notlari.md
+docs/ders-notlari-esleme.md
